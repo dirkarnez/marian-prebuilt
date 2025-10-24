@@ -108,6 +108,7 @@ jobs:
             cd ${{ env.libraryName }} &&^
             cmake.exe -LH -G"MinGW Makefiles" ^
             -DCMAKE_BUILD_TYPE=Release ^
+            -DCOMPILE_CUDA=off ^
             -DBUILD_SHARED_LIBS=OFF ^
             -DCMAKE_INSTALL_PREFIX="cmake-build/${{ env.cmakeInstallationPath }}" -B./cmake-build &&^
             cd cmake-build && ( cmake --build . --config Release && cmake --install . && cd .. && cmake.exe -LH -G"MinGW Makefiles" -B./cmake-build > "cmake-build\${{ env.cmakeInstallationPath }}\cmake-lh-export.txt" || type .\CMakeFiles\CMakeError.log )
